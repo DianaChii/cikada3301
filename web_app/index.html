@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Профориентация</title>
+    <link rel="stylesheet" href="styles.css" id="stylesLink">
+    <script>
+        document.getElementById('stylesLink').href = 'styles.css?v=' + Date.now();
+    </script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Шапка с логотипом и аватаркой -->
+        <div class="app-header">
+            <div class="logo-box">
+                <img src="img/mts_logo.svg" alt="Logo" class="logo-img" id="headerLogo">
+            </div>
+            <button class="btn-admin-panel" id="adminPanelBtn" onclick="window.location.href='admin.html'" style="display: none;">
+                ⚙️ Админ панель
+            </button>
+            <button class="avatar-btn" id="avatarBtn" onclick="showProfile()" style="display: none;">
+                <img src="" alt="Avatar" class="avatar-img" id="userAvatar">
+                <!-- Placeholder SVG иконка -->
+                <div class="avatar-placeholder" id="avatarPlaceholder" style="display: none;">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M12 14c-6 0-8 3-8 6v2h16v-2c0-3-2-6-8-6z"/>
+                    </svg>
+                </div>
+            </button>
+        </div>
+
+        <!-- ЭКРАН ЗАГРУЗКИ (по умолчанию) -->
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loader"></div>
+            <p class="loading-text">Загрузка...</p>
+        </div>
+
+        <!-- ЛЕНДИНГ (если нет аккаунта) -->
+        <div class="landing-screen" id="landingScreen" style="display: none;">
+            <div class="user-icon-box">
+                <svg viewBox="0 0 100 100" fill="currentColor">
+                    <circle cx="50" cy="35" r="20"/>
+                    <path d="M50 60 C30 60 15 75 15 95 L85 95 C85 75 70 60 50 60Z"/>
+                </svg>
+            </div>
+            <button class="btn-primary-large" onclick="showRegistrationForm()">Зарегистрироваться</button>
+            <div class="landing-illustration" id="landingIllustration">
+                <img src="img/man_typing.svg" alt="Illustration">
+            </div>
+            <div class="bottom-bar"></div>
+        </div>
+
+        <!-- Форма регистрации -->
+        <div class="form-screen" id="registrationForm" style="display: none;">
+            <div class="form-content">
+                <div class="form-group">
+                    <label class="form-label">ФИО</label>
+                    <input type="text" id="fullName" class="form-input" placeholder="Иванов Иван Иванович">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Дата рождения</label>
+                    <input type="text" id="birthDate" class="form-input" placeholder="ДД.ММ.ГГГГ" inputmode="numeric" maxlength="10">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Телефон</label>
+                    <input type="tel" id="phone" class="form-input" placeholder="+7 (999) 123-45-67">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Почта</label>
+                    <input type="email" id="email" class="form-input" placeholder="example@mail.ru">
+                </div>
+                <button class="btn-primary-large" onclick="registerUser()">Зарегистрироваться</button>
+            </div>
+            <div class="bottom-bar"></div>
+        </div>
+
+        <!-- Главное меню -->
+        <div class="menu-screen" id="mainMenu" style="display: none;">
+            <!-- Герой-секция: до прохождения теста -->
+            <div class="hero-section" id="heroSection">
+                <div class="hero-illustration" id="heroIllustration">
+                    <img src="img/people_discussing.svg" alt="Тест на профориентацию">
+                </div>
+                <h1 class="hero-title">Тест на профориентацию</h1>
+                <p class="hero-subtitle">Поможем вам понять, какая профессия подходит именно вам</p>
+                <button class="btn-hero" onclick="startTest()">Пройти тест</button>
+            </div>
+
+            <!-- Герой-секция: после прохождения теста -->
+            <div class="hero-section" id="heroSectionCompleted" style="display: none;">
+                <div class="hero-illustration" id="heroIllustrationCompleted">
+                    <img src="img/people_discussing.svg" alt="Тест на профориентацию">
+                </div>
+                <h1 class="hero-title">Тест на профориентацию</h1>
+                <p class="hero-subtitle">Поможем вам понять, какая профессия подходит именно вам</p>
+
+                <!-- Карточка лучшей профессии -->
+                <div class="top-profession-card">
+                    <div class="top-profession-info">
+                        <div class="top-profession-label">Ваша лучшая профессия</div>
+                        <div class="top-profession-row">
+                            <div class="top-profession-name" id="topProfessionName">—</div>
+                            <div class="top-profession-score" id="topProfessionScore">0%</div>
+                        </div>
+                    </div>
+                    <button class="btn-retake" onclick="startTest()" title="Перепройти тест">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10"/>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <p class="retake-hint">Можно перепройти тест</p>
+            </div>
+
+            <!-- Секция других функций (доступна после теста) -->
+            <div class="post-test-section" id="postTestSection" style="display: none;">
+                <!-- Кнопка курсы по центру, на всю ширину -->
+                <button class="menu-card-wide" onclick="showCourses()">
+                    <span class="menu-emoji-small">📚</span>
+                    <span class="menu-label-small">Курсы</span>
+                </button>
+
+                <div class="section-divider">
+                    <span>Также доступно</span>
+                </div>
+                <div class="menu-grid-3">
+                    <button class="menu-card-small" onclick="getRecommendations()">
+                        <span class="menu-emoji-small">🎯</span>
+                        <span class="menu-label-small">Рекомендации</span>
+                    </button>
+                    <button class="menu-card-small" onclick="showProfessions()">
+                        <span class="menu-emoji-small">💼</span>
+                        <span class="menu-label-small">Все профессии</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Рекомендации -->
+        <div id="recommendations" style="display: none;">
+            <div class="section-header">
+                <button class="back-btn" onclick="backToMenu()">← Назад</button>
+                <h2>🎯 Рекомендации</h2>
+            </div>
+            <div id="recommendationsList" class="recommendations-list"></div>
+        </div>
+
+        <!-- Тест -->
+        <div id="test" style="display: none;">
+            <div class="section-header">
+                <button class="back-btn" onclick="backToMenu()">← Назад</button>
+                <h2>📝 Тест на профориентацию</h2>
+            </div>
+            <div id="testContent"></div>
+        </div>
+
+        <!-- Профиль -->
+        <div id="profile" style="display: none;">
+            <div class="section-header">
+                <button class="back-btn" onclick="backToMenu()">← Назад</button>
+                <h2>👤 Мой профиль</h2>
+            </div>
+            <div id="profileContent"></div>
+        </div>
+
+        <!-- Все профессии -->
+        <div id="professions" style="display: none;">
+            <div class="section-header">
+                <button class="back-btn" onclick="backToMenu()">← Назад</button>
+                <h2>💼 Все профессии</h2>
+            </div>
+            <div id="professionsList"></div>
+        </div>
+
+        <!-- Модальное окно подтверждения -->
+        <div class="modal-overlay" id="retakeModal" style="display: none;">
+            <div class="modal-card">
+                <div class="modal-icon">🔄</div>
+                <h3>Вы уже проходили тест</h3>
+                <p>Старые результаты будут удалены. Вы хотите перепройти тест?</p>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="closeRetakeModal()">Отмена</button>
+                    <button class="btn btn-primary" onclick="confirmRetake()">Пройти заново</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Индивидуальный тест (LLM) -->
+        <div id="personalTest" style="display: none;">
+            <div class="section-header">
+                <button class="back-btn" onclick="backToMenu()">← Назад</button>
+                <h2>✨ Индивидуальный подбор</h2>
+            </div>
+            <div id="personalTestContent"></div>
+        </div>
+
+        <!-- Курсы -->
+        <div id="courses" style="display: none;">
+            <div class="section-header">
+                <button class="back-btn" onclick="backToMenu()">← Назад</button>
+                <h2>📚 Курсы</h2>
+            </div>
+            <div id="coursesList"></div>
+        </div>
+
+        <!-- Детали профессии -->
+        <div id="professionDetail" style="display: none;">
+            <div class="section-header">
+                <button class="back-btn" onclick="backToRecommendations()">← Назад</button>
+                <h2 id="professionDetailTitle">📋 Детали профессии</h2>
+            </div>
+            <div id="professionDetailContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Версионирование для обхода кэша
+        document.write('<script src="app.js?v=' + Date.now() + '"><\/script>');
+    </script>
+</body>
+</html>

@@ -1,0 +1,1087 @@
+:root {
+    --accent: #e53935;
+    --accent-hover: #c62828;
+    --bg: var(--tg-theme-bg-color, #ffffff);
+    --bg-secondary: var(--tg-theme-secondary-bg-color, #f5f5f5);
+    --text: var(--tg-theme-text-color, #000000);
+    --hint: var(--tg-theme-hint-color, #999999);
+    --link: var(--tg-theme-link-color, #2678b6);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* ===== ШАПКА ===== */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 14px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--bg-secondary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo-box {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.btn-admin-panel {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.btn-admin-panel:hover {
+    background: var(--accent-hover);
+}
+
+.avatar-btn {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-secondary);
+    cursor: pointer;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.avatar-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.85;
+}
+
+.avatar-btn:active {
+    transform: scale(0.95);
+}
+
+/* Неактивная аватарка (во время теста) */
+.avatar-btn.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+    cursor: default;
+}
+
+.avatar-btn.disabled:hover {
+    transform: none;
+    opacity: 0.4;
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+}
+
+/* Placeholder аватарки */
+.avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-placeholder svg {
+    width: 70%;
+    height: 70%;
+    fill: var(--accent);
+}
+
+/* ===== ЭКРАН ЗАГРУЗКИ ===== */
+.loading-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 60vh;
+}
+
+.loading-text {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--hint);
+}
+
+/* ===== ЛЕНДИНГ ===== */
+.landing-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px 0;
+    flex: 1;
+}
+
+.user-icon-box {
+    width: 100px;
+    height: 100px;
+    background: var(--accent);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.user-icon-box svg {
+    width: 60px;
+    height: 60px;
+    fill: #fff;
+}
+
+.btn-primary-large {
+    width: 100%;
+    padding: 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 30px;
+}
+
+.btn-primary-large:hover {
+    background: var(--accent-hover);
+}
+
+.landing-illustration {
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 20px;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.landing-illustration img {
+    width: 100%;
+    height: auto;
+}
+
+.bottom-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--accent);
+    margin-top: auto;
+}
+
+/* ===== ФОРМА РЕГИСТРАЦИИ ===== */
+.form-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-content {
+    padding: 20px 20px 0;
+    flex: 1;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    font-size: 16px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-input::placeholder {
+    color: var(--hint);
+}
+
+.form-input:focus {
+    border-color: var(--accent-hover);
+}
+
+/* ===== СТАТУС ===== */
+.status-card {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--hint);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.status-card .loader {
+    margin-bottom: 16px;
+}
+
+/* ===== ГЛАВНОЕ МЕНЮ ===== */
+.menu-screen {
+    padding: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Герой-секция */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+#heroSectionCompleted {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px 0;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.hero-illustration {
+    width: 100%;
+    max-width: 280px;
+    margin-bottom: 20px;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.hero-illustration img {
+    width: 100%;
+    height: auto;
+}
+
+.hero-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 14px;
+    color: var(--hint);
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.btn-hero {
+    width: 100%;
+    max-width: 280px;
+    padding: 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-hero:hover {
+    background: var(--accent-hover);
+}
+
+/* Карточка лучшей профессии */
+.top-profession-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 16px;
+    padding: 12px 16px;
+    width: 100%;
+    max-width: 320px;
+    margin-bottom: 16px;
+    /* Высота примерно как у кнопки Пройти тест */
+    height: 56px;
+    box-sizing: border-box;
+}
+
+.top-profession-info {
+    flex: 1;
+    min-width: 0;
+    margin-right: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.top-profession-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.7;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.top-profession-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.top-profession-name {
+    font-size: 15px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+.top-profession-score {
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.85;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.btn-retake {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+    transition: background 0.2s;
+}
+
+.btn-retake:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.btn-retake svg {
+    width: 18px;
+    height: 18px;
+}
+
+.retake-hint {
+    font-size: 12px;
+    color: var(--hint);
+    margin-top: -8px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+/* Секция после теста */
+.post-test-section {
+    padding: 16px 20px 20px;
+    flex: 1;
+}
+
+.section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: var(--hint);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.section-divider::before,
+.section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--bg-secondary);
+}
+
+.menu-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.menu-card-small {
+    background: var(--bg-secondary);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.menu-card-small:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.menu-emoji-small {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.menu-label-small {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* Широкая кнопка (курсы) */
+.menu-card-wide {
+    width: 100%;
+    background: var(--bg-secondary);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.menu-card-wide:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.menu-card-wide .menu-emoji-small {
+    font-size: 28px;
+    margin: 0;
+}
+
+/* Карточка курса */
+.course-card {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 0 0 12px;
+}
+
+.course-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.course-card p {
+    font-size: 13px;
+    color: var(--hint);
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.course-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--hint);
+    margin-bottom: 10px;
+}
+
+.course-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Кнопка записи на курс */
+.course-enroll-btn,
+.course-btn {
+    padding: 8px 14px !important;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 12px !important;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-width: 100px;
+    height: 32px;
+    box-sizing: border-box;
+    line-height: 1;
+}
+
+.course-enroll-btn:hover,
+.course-btn:hover {
+    background: var(--accent-hover);
+}
+
+/* Курсы в деталях профессии */
+.courses-section {
+    padding: 16px 0;
+    margin: 0 0 12px;
+}
+
+.courses-section h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text);
+    padding: 0 16px;
+}
+
+.course-card-mini {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 8px;
+    margin: 0 0 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.course-card-mini h5 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.course-card-mini p {
+    font-size: 12px;
+    color: var(--hint);
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.course-card-mini .course-meta {
+    margin-bottom: 8px;
+}
+
+/* Кнопки статуса курса */
+.course-status-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.course-status-btn:hover {
+    opacity: 0.8;
+}
+
+.btn-complete {
+    background: #4CAF50;
+    color: #fff;
+}
+
+.btn-cancel {
+    background: #F44336;
+    color: #fff;
+}
+
+.btn-resume {
+    background: #2196F3;
+    color: #fff;
+}
+
+/* Кнопка записи на курс */
+.course-enroll-btn {
+    padding: 6px 14px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+.course-enroll-btn:hover {
+    background: var(--accent-hover);
+}
+
+/* Старые стили (сохраняем для совместимости) */
+.welcome-text {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text);
+    display: none;
+}
+
+.menu-grid {
+    display: none;
+}
+
+.menu-card {
+    display: none;
+}
+
+/* ===== СЕКЦИИ ===== */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--bg-secondary);
+}
+
+.back-btn {
+    background: var(--bg-secondary);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.section-header h2 {
+    font-size: 18px;
+}
+
+/* ===== РЕКОМЕНДАЦИИ ===== */
+.recommendations-list {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ===== ВСЕ ПРОФЕССИИ ===== */
+#professionsList {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ===== КУРСЫ ===== */
+#coursesList {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.rec-card {
+    background: var(--accent);
+    color: #fff;
+    padding: 16px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.rec-card:hover {
+    transform: translateX(4px);
+    opacity: 0.9;
+}
+
+.profession-name {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.profession-score {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.rec-score-bar {
+    background: rgba(255,255,255,0.25);
+    border-radius: 8px;
+    height: 5px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.rec-score-fill {
+    background: #fff;
+    height: 100%;
+    transition: width 0.5s ease-out;
+    border-radius: 8px;
+}
+
+.rec-reason {
+    font-size: 12px;
+    margin-top: 8px;
+    opacity: 0.85;
+    font-style: italic;
+}
+
+/* ===== ТЕСТ ===== */
+.question-card {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 16px;
+}
+
+.question-text {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.option-btn {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 8px;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    font-size: 15px;
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.option-btn:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.progress-bar {
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    height: 6px;
+    margin: 16px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: var(--accent);
+    height: 100%;
+    transition: width 0.3s;
+    border-radius: 8px;
+}
+
+.question-counter {
+    text-align: center;
+    font-size: 13px;
+    color: var(--hint);
+    margin-bottom: 8px;
+    margin-left: 16px;
+    margin-right: 16px;
+}
+
+/* ===== ПРОФИЛЬ ===== */
+#profileContent {
+    padding: 20px;
+}
+
+.profile-card {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+}
+
+.profile-card .status-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 24px;
+    object-fit: cover;
+    margin-bottom: 16px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.profile-card h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.profile-card p {
+    font-size: 14px;
+    color: var(--hint);
+    margin-bottom: 8px;
+}
+
+/* ===== ДЕТАЛИ ПРОФЕССИИ ===== */
+.detail-section {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 12px 16px;
+}
+
+.detail-section h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.detail-section p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--hint);
+}
+
+.detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.4;
+}
+
+.detail-item::before {
+    content: "•";
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.detail-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.vacancy-btn {
+    width: calc(100% - 32px);
+    margin: 16px;
+    padding: 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.vacancy-btn:hover {
+    background: var(--accent-hover);
+}
+
+/* ===== МОДАЛЬНОЕ ОКНО ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-card {
+    background: var(--bg);
+    border-radius: 20px;
+    padding: 32px 24px;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: modalIn 0.3s ease-out;
+}
+
+.modal-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.modal-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.modal-card p {
+    font-size: 14px;
+    color: var(--hint);
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn {
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+}
+
+.btn-secondary {
+    background: var(--bg-secondary);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    opacity: 0.8;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ===== ЛОАДЕР ===== */
+.loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.loader {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--bg-secondary);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 14px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}

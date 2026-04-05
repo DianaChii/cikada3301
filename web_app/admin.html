@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Админ-панель</title>
+    <link rel="stylesheet" href="styles_admin.css" id="stylesLink">
+    <script>
+        document.getElementById('stylesLink').href = 'styles_admin.css?v=' + Date.now();
+    </script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Шапка -->
+        <div class="app-header">
+            <div class="logo-box">
+                <img src="img/mts_logo.svg" alt="Logo" class="logo-img">
+            </div>
+            <button class="btn-back" onclick="backToApp()">← Назад в меню</button>
+            <div class="avatar-placeholder-header"></div>
+        </div>
+
+        <!-- Навигация -->
+        <div class="admin-nav">
+            <button class="nav-btn active" data-section="dashboard">📊 Обзор</button>
+            <button class="nav-btn" data-section="users">👥 Пользователи</button>
+            <button class="nav-btn" data-section="professions">💼 Профессии</button>
+            <button class="nav-btn" data-section="courses">📚 Курсы</button>
+            <button class="nav-btn" data-section="questions">❓ Вопросы</button>
+        </div>
+
+        <!-- Контент -->
+        <div class="admin-content">
+            <!-- Обзор -->
+            <div id="section-dashboard" class="admin-section active">
+                <h2>Обзор системы</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value" id="stat-users">—</div>
+                        <div class="stat-label">Пользователей</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💼</div>
+                        <div class="stat-value" id="stat-professions">—</div>
+                        <div class="stat-label">Профессий</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-value" id="stat-courses">—</div>
+                        <div class="stat-label">Курсов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❓</div>
+                        <div class="stat-value" id="stat-questions">—</div>
+                        <div class="stat-label">Вопросов</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Пользователи -->
+            <div id="section-users" class="admin-section">
+                <div class="section-header-admin">
+                    <h2>Пользователи</h2>
+                </div>
+                <div id="users-list" class="data-list"></div>
+            </div>
+
+            <!-- Профессии -->
+            <div id="section-professions" class="admin-section">
+                <div class="section-header-admin">
+                    <h2>Профессии</h2>
+                    <button class="btn-add" onclick="showAddProfession()">+ Добавить</button>
+                </div>
+                <div id="professions-list" class="data-list"></div>
+            </div>
+
+            <!-- Курсы -->
+            <div id="section-courses" class="admin-section">
+                <div class="section-header-admin">
+                    <h2>Курсы</h2>
+                    <button class="btn-add" onclick="showAddCourse()">+ Добавить</button>
+                </div>
+                <div id="courses-list" class="data-list"></div>
+            </div>
+
+            <!-- Вопросы -->
+            <div id="section-questions" class="admin-section">
+                <div class="section-header-admin">
+                    <h2>Вопросы</h2>
+                    <button class="btn-add" onclick="showAddQuestion()">+ Добавить</button>
+                </div>
+                <div id="questions-list" class="data-list"></div>
+            </div>
+        </div>
+
+        <!-- Модальные окна -->
+        <div class="modal-overlay" id="modalOverlay" style="display: none;">
+            <div class="modal-card admin-modal" id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Версионирование для обхода кэша
+        document.write('<script src="app_admin.js?v=' + Date.now() + '"><\/script>');
+    </script>
+</body>
+</html>
